@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // =============================================================================
 // pillar_mux.sv — Shared Vertical Pillar Multiplexer (D_SHARED_PERIPH_M3D)
 // Routes shared peripheral sense-amp/write-driver bus to selected bank/deck/pillar.

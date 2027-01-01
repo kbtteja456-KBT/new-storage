@@ -1,0 +1,6 @@
+=== 4. ICARUS EXHAUSTIVE SECDED 72/72 SBE + DBE (AFTER) ===
+IVERILOG_ECC_COMPILE_EXIT=0
+VCD info: dumpfile hardware/verification/waveforms/secded_exhaustive_after.vcd opened for output.
+SECDED_EXHAUSTIVE_SUMMARY: golden+72sbe_pass=82 golden+72sbe_fail=0 dbe_tested=103 dbe_fail=0
+hardware/verification/tb_secded_exhaustive.sv:85: $finish called at 186000 (1ps)
+IVERILOG_ECC_RUN_EXIT=0

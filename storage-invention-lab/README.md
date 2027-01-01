@@ -2,8 +2,8 @@
 
 An independent, scientifically grounded R&D repository investigating whether a genuinely novel physical memory architecture, cell mechanism, or encoding paradigm can substantially increase usable non-volatile storage density within the physical envelope of a smartphone (~9 mm × 13 mm × ≤1.0 mm JEDEC UFS package footprint) without relying on cloud storage, external media, or speculative lossless compression.
 
-> **Project Status:** **Phase 4.5 — Native EDA Toolchain Validation Complete (WSL2 OSS CAD Suite `2027-01-01`)**
-> All Phase 1–4 deliverables are preserved untouched. Verilator 5.055, Icarus Verilog 14.0, Yosys 0.72, GTKWave v4.0, and `slang` logs/waveforms live under `hardware/verification/`; the 5 Phase 4.5 reports live in `research/phase4_5/`. **No RTL was silently modified; Phase 5 and physical silicon claims remain paused.**
+> **Project Status:** **Phase 4.5 RTL Corrections Complete (`slang` 0/0, Icarus top-level & 72/72 SECDED PASS, `pytest` 24/24)**
+> All original raw logs are preserved; before/after correction report is in `research/phase4_5/PHASE_4_5_RTL_CORRECTION_REPORT.md`. Yosys top-level synthesis remains honestly documented as blocked on native ANSI `import pkg::*;` (no `slang.so`/`sv2v`). **Phase 5 and physical silicon claims remain paused.**
 
 ## Scientific Boundaries
 

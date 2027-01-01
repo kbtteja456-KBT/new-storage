@@ -1,0 +1,5 @@
+=== 3. ICARUS FULL TOP-LEVEL tb_m3d_top.sv (AFTER) ===
+IVERILOG_TOP_COMPILE_EXIT=0
+tb_m3d_top complete: writes=1 reads=1 remaps=1 sbe=0 dbe=0
+hardware/testbench/tb_m3d_top.sv:61: $finish called at 375000 (1ps)
+IVERILOG_TOP_RUN_EXIT=0

@@ -1,0 +1,7 @@
+=== 2. SLANG IEEE 1800-2023 CHECK (AFTER) ===
+Top level design units:
+    tb_m3d_top
+
+
+Build succeeded: 0 errors, 0 warnings
+SLANG_EXIT=0

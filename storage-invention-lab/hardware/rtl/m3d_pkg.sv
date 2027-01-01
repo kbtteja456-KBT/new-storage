@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // =============================================================================
 // m3d_pkg.sv — Shared parameters and types for D_SHARED_PERIPH_M3D
 // NOTE: Digital architecture model ONLY. Does NOT prove physical feasibility.

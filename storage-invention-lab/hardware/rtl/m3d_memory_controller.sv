@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // =============================================================================
 // m3d_memory_controller.sv — Top-Level Controller for D_SHARED_PERIPH_M3D
 // Integrates arbitration, spare-deck remap, pillar mux, decoders, ECC, wear,
@@ -176,10 +177,14 @@ module m3d_memory_controller import m3d_pkg::*; (
         if (wait_cnt >= (mux_lat - 2'd1)) next_state = ST_ARRAY_OP;
       end
       ST_ARRAY_OP: begin
-        next_state = (latched_req.cmd == CMD_READ) ? ST_ECC_CHECK : ST_IDLE;
+        if (latched_req.cmd == CMD_READ) next_state = ST_ECC_CHECK;
+        else                             next_state = ST_IDLE;
       end
       ST_ECC_CHECK: next_state = ST_IDLE;
-      ST_THROTTLE:  next_state = throttle_active ? ST_THROTTLE : ST_IDLE;
+      ST_THROTTLE: begin
+        if (throttle_active) next_state = ST_THROTTLE;
+        else                 next_state = ST_IDLE;
+      end
       ST_ERROR:     next_state = ST_IDLE;
       default:      next_state = ST_IDLE;
     endcase

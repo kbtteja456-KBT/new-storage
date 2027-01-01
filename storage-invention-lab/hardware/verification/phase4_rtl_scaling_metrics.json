@@ -1,0 +1,71 @@
+{
+  "eda_tools_local": {
+    "verilator": false,
+    "iverilog": false,
+    "yosys": false,
+    "gtkwave": false
+  },
+  "verification_mode": "Python cycle-accurate RTL-twin + static .sv module check",
+  "deck_scaling_8_to_80": [
+    {
+      "decks": 8,
+      "spare_decks": 2,
+      "deck_addr_bits": 4,
+      "mux_cycles": 1,
+      "ctrl_read_cycles": 4,
+      "ctrl_read_latency_ns": 40.0,
+      "ctrl_write_cycles": 3,
+      "ctrl_write_latency_ns": 30.0,
+      "secded_overhead_pct": 11.11,
+      "single_bank_read_MBps": 200.0
+    },
+    {
+      "decks": 16,
+      "spare_decks": 2,
+      "deck_addr_bits": 5,
+      "mux_cycles": 1,
+      "ctrl_read_cycles": 4,
+      "ctrl_read_latency_ns": 40.0,
+      "ctrl_write_cycles": 3,
+      "ctrl_write_latency_ns": 30.0,
+      "secded_overhead_pct": 11.11,
+      "single_bank_read_MBps": 200.0
+    },
+    {
+      "decks": 32,
+      "spare_decks": 2,
+      "deck_addr_bits": 6,
+      "mux_cycles": 1,
+      "ctrl_read_cycles": 4,
+      "ctrl_read_latency_ns": 40.0,
+      "ctrl_write_cycles": 3,
+      "ctrl_write_latency_ns": 30.0,
+      "secded_overhead_pct": 11.11,
+      "single_bank_read_MBps": 200.0
+    },
+    {
+      "decks": 64,
+      "spare_decks": 4,
+      "deck_addr_bits": 7,
+      "mux_cycles": 2,
+      "ctrl_read_cycles": 5,
+      "ctrl_read_latency_ns": 50.0,
+      "ctrl_write_cycles": 4,
+      "ctrl_write_latency_ns": 40.0,
+      "secded_overhead_pct": 11.11,
+      "single_bank_read_MBps": 160.0
+    },
+    {
+      "decks": 80,
+      "spare_decks": 5,
+      "deck_addr_bits": 7,
+      "mux_cycles": 2,
+      "ctrl_read_cycles": 5,
+      "ctrl_read_latency_ns": 50.0,
+      "ctrl_write_cycles": 4,
+      "ctrl_write_latency_ns": 40.0,
+      "secded_overhead_pct": 11.11,
+      "single_bank_read_MBps": 160.0
+    }
+  ]
+}

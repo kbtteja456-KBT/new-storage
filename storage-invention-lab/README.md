@@ -2,8 +2,8 @@
 
 An independent, scientifically grounded R&D repository investigating whether a genuinely novel physical memory architecture, cell mechanism, or encoding paradigm can substantially increase usable non-volatile storage density within the physical envelope of a smartphone (~9 mm × 13 mm × ≤1.0 mm JEDEC UFS package footprint) without relying on cloud storage, external media, or speculative lossless compression.
 
-> **Project Status:** **Phase 3 — Volumetric-Scaling-First Complete (`CONDITIONAL GO` for `D_SHARED_PERIPH_M3D` at 64–80 Decks)**
-> All Phase 1, 2, and 2.5 deliverables are preserved untouched. Phase 3 reports live in `research/phase3/` and machine-readable results in `simulation/results/PHASE_3_SIMULATION_RESULTS.json`. SystemVerilog RTL and Android development remain **paused** awaiting your approval.
+> **Project Status:** **Phase 4 — `D_SHARED_PERIPH_M3D` Hardware Architecture Complete (`DIGITAL READY / PHYSICAL VALIDATION GATED`)**
+> All Phase 1, 2, 2.5, and 3 deliverables are preserved untouched. Modular SystemVerilog RTL (14 files) lives in `hardware/rtl/`, testbench in `hardware/testbench/`, RTL-twin verification (8/8 passing) in `hardware/verification/`, reports in `research/phase4/`, and the 8–16 deck experimental test-vehicle spec in `experiments/phase4/`. **Android development remains paused.**
 
 ## Scientific Boundaries
 

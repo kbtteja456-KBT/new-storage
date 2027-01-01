@@ -1,0 +1,22 @@
+{
+  "dimensions": {
+    "banks": 4,
+    "logical_decks": 64,
+    "spare_decks": 4,
+    "physical_decks": 68,
+    "pillars": 16,
+    "rows": 16,
+    "cols": 16
+  },
+  "total_phys_72b_words": 1114112,
+  "logical_72b_words": 1048576,
+  "spare_72b_words": 65536,
+  "total_phys_bits": 80216064,
+  "total_phys_MiB": 9.5625,
+  "logical_payload_bits": 67108864,
+  "logical_payload_MiB": 8.0,
+  "ecc_overhead_pct_of_codeword": 11.11,
+  "spare_overhead_pct_of_phys_decks": 5.88,
+  "net_payload_efficiency_pct": 83.66,
+  "address_bits_total_logical": 20
+}

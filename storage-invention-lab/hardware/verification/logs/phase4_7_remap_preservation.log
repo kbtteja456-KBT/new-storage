@@ -1,0 +1,4 @@
+PRE_REMAP:  data=cafebabe12345678 remapped=0 (expect CAFEBABE12345678, remapped=0)
+POST_REMAP: data=xxxxxxxxxxxxxxxx remapped=1 (data_preserved=0)
+REMAP_PRESERVATION_RESULT: DEFECT_CONFIRMED_DATA_LOST_ON_LUT_ONLY_REMAP
+hardware/verification/tb_remap_data_preservation.sv:83: $finish called at 365000 (1ps)

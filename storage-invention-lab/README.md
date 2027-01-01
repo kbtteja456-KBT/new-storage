@@ -2,8 +2,8 @@
 
 An independent, scientifically grounded R&D repository investigating whether a genuinely novel physical memory architecture, cell mechanism, or encoding paradigm can substantially increase usable non-volatile storage density within the physical envelope of a smartphone (~9 mm × 13 mm × ≤1.0 mm JEDEC UFS package footprint) without relying on cloud storage, external media, or speculative lossless compression.
 
-> **Project Status:** **Phase 4.7 — Verification Integrity Complete (`phase4-7-verification-integrity`)**
-> Portable gate (`verify_phase4_7.sh`), truly independent mathematical SECDED(72,64) reference (`2,556/2,556` DBE), verified capacity audit (`83.66%` net efficiency across `1,114,112` words), and confirmed LUT-only remap data-loss defect (`KNOWN_DEFECT`) documented in `research/phase4_7/`. Yosys top-level synthesis remains `BLOCKED` pending `sv2v`/`yosys-slang`. **No physical silicon validation claimed; Phase 5 paused.**
+> **Project Status:** **Phase 4.8 — Data-Safe Remapping & Release-Gate Certification (`BLOCKED` on Yosys Top-Level; branch `phase4-8-data-safe-remapping`)**
+> Copy–Verify–Commit migration controller (`deck_migration_ctrl.sv`, **11/11** assertions PASS w/ SBE scrub & power-loss recovery), strict release gate (`verify_phase4_8.sh`, `FAIL_COUNT=0, BLOCKED_COUNT=1, EXIT=2`), dynamic capacity audit parsed from `m3d_pkg.sv`, pure-math SECDED ref (`2,556/2,556` DBE), and `pytest` **`32/32` passed**. Reports in `research/phase4_8/`. **No physical silicon validation claimed; Phase 5 paused.**
 
 ## Scientific Boundaries
 

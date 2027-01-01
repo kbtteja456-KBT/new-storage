@@ -1,0 +1,5 @@
+=== 4. ICARUS SECDED ALL 72 SBE + ALL 2,556 DBE ===
+VCD info: dumpfile hardware/verification/waveforms/secded_full_2556.vcd opened for output.
+SECDED_FULL_SUMMARY: clean=133/133 sbe=72/72 dbe=2556/2556 fail=0
+hardware/verification/tb_secded_full_exhaustive.sv:84: $finish called at 2896000 (1ps)
+ICARUS_SECDED_EXIT=0

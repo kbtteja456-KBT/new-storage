@@ -14,11 +14,12 @@ package m3d_pkg;
   parameter int ECC_WIDTH       = 8;    // SECDED Hamming(72,64) parity bits
   parameter int CODE_WIDTH      = DATA_WIDTH + ECC_WIDTH; // 72 bits
 
-  parameter int BANK_W   = $clog2(NUM_BANKS);
-  parameter int DECK_W   = $clog2(NUM_DECKS + NUM_SPARE_DECKS);
-  parameter int PILLAR_W = $clog2(NUM_PILLARS);
-  parameter int ROW_W    = $clog2(NUM_ROWS);
-  parameter int COL_W    = $clog2(NUM_COLS);
+  parameter int BANK_W     = $clog2(NUM_BANKS);
+  parameter int LOG_DECK_W = $clog2(NUM_DECKS);
+  parameter int DECK_W     = $clog2(NUM_DECKS + NUM_SPARE_DECKS);
+  parameter int PILLAR_W   = $clog2(NUM_PILLARS);
+  parameter int ROW_W      = $clog2(NUM_ROWS);
+  parameter int COL_W      = $clog2(NUM_COLS);
 
   typedef enum logic [2:0] {
     CMD_NOP     = 3'd0,

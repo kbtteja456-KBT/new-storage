@@ -1,0 +1,29 @@
+=== 5. YOSYS SUBMODULES & TOP CHECK ===
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+
+-- Running command `read_verilog -sv hardware/rtl/m3d_pkg.sv hardware/rtl/ecc_secded_enc.sv hardware/rtl/ecc_secded_dec.sv hardware/rtl/bank_selector.sv hardware/rtl/pillar_mux.sv hardware/rtl/row_col_decoder.sv hardware/rtl/spare_deck_remap.sv hardware/rtl/wear_monitor.sv hardware/rtl/thermal_throttle.sv hardware/rtl/read_controller.sv hardware/rtl/write_controller.sv hardware/rtl/shared_periph_if.sv hardware/rtl/status_diag_if.sv hardware/rtl/m3d_memory_controller.sv; hierarchy -check -top m3d_memory_controller' --
+
+1. Executing Verilog-2005 frontend: hardware/rtl/m3d_pkg.sv
+Parsing SystemVerilog input from `hardware/rtl/m3d_pkg.sv' to AST representation.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: hardware/rtl/ecc_secded_enc.sv
+Parsing SystemVerilog input from `hardware/rtl/ecc_secded_enc.sv' to AST representation.
+Generating RTLIL representation for module `\ecc_secded_enc'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: hardware/rtl/ecc_secded_dec.sv
+Parsing SystemVerilog input from `hardware/rtl/ecc_secded_dec.sv' to AST representation.
+Generating RTLIL representation for module `\ecc_secded_dec'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: hardware/rtl/bank_selector.sv
+hardware/rtl/bank_selector.sv:5: ERROR: syntax error, unexpected TOK_IMPORT, expecting '#' or '(' or ';'
+Parsing SystemVerilog input from `hardware/rtl/bank_selector.sv' to AST representation.
+YOSYS_TOP_EXIT=1 (documented blocker if nonzero)

@@ -1,0 +1,29 @@
+=== 1. VERILATOR LINT -Wall (PHASE 4.6) ===
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:25:16: Bits of signal are not used: 'latched_req'[88]
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   25 |   m3d_req_t    latched_req;
+      |                ^~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:33:38: Signal is not used: 'global_pillar_addr'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   33 |   logic [BANK_W+DECK_W+PILLAR_W-1:0] global_pillar_addr;
+      |                                      ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:40:32: Signal is not used: 'wr_done'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   40 |   logic              wr_pulse, wr_done, rd_done, periph_busy;
+      |                                ^~~~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:40:50: Signal is not used: 'periph_busy'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   40 |   logic              wr_pulse, wr_done, rd_done, periph_busy;
+      |                                                  ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:43:22: Signal is not used: 'sel_deck_writes'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   43 |   logic [31:0]       sel_deck_writes, diag_thr;
+      |                      ^~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:43:39: Signal is not used: 'diag_thr'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   43 |   logic [31:0]       sel_deck_writes, diag_thr;
+      |                                       ^~~~~~~~
+%Error: Exiting due to 6 warning(s)
+VERILATOR_EXIT=1

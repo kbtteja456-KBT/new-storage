@@ -19,6 +19,8 @@ module m3d_memory_controller import m3d_pkg::*; (
   output logic [31:0] diag_dbe,
   output logic [31:0] diag_remaps
 );
+  localparam logic [DECK_W-1:0] NUM_DECKS_W = DECK_W'(NUM_DECKS);
+
   ctrl_state_e state, next_state;
   m3d_req_t    latched_req;
   logic [1:0]  wait_cnt;
@@ -31,19 +33,28 @@ module m3d_memory_controller import m3d_pkg::*; (
   logic [BANK_W+DECK_W+PILLAR_W-1:0] global_pillar_addr;
   logic [NUM_ROWS-1:0] wl_oh;
   logic [NUM_COLS-1:0] bl_oh;
-  logic [71:0]       enc_code, dec_code_in, sense_data, arr_wdata;
-  logic [63:0]       dec_data;
+  logic              row_col_valid;
+  logic [CODE_WIDTH-1:0] enc_code, dec_code_in, sense_data, arr_wdata, pif_wdata;
+  logic [DATA_WIDTH-1:0] dec_data;
   logic              ecc_sbe, ecc_dbe;
   logic              wr_pulse, wr_done, rd_done, periph_busy;
   logic              arr_we, arr_re;
   logic              throttle_active, thermal_shutdown;
   logic [31:0]       sel_deck_writes, diag_thr;
+  logic [CODE_WIDTH-1:0] latched_read_code;
 
-  // Behavioral backing array for RTL simulation (1-bit SLC cells grouped into 72-bit ECC words)
-  logic [71:0] sim_array [0:NUM_BANKS-1][0:NUM_DECKS+NUM_SPARE_DECKS-1][0:NUM_PILLARS-1];
+  // Full 5D behavioral backing array: bank x phys_deck x pillar x row x col
+  // (1-bit SLC cells grouped into 72-bit SECDED words; 4*68*16*16*16 = 1,114,112 words)
+  logic [CODE_WIDTH-1:0] sim_array [0:NUM_BANKS-1][0:NUM_DECKS+NUM_SPARE_DECKS-1][0:NUM_PILLARS-1][0:NUM_ROWS-1][0:NUM_COLS-1];
+
+  // Combine decoded one-hot WL/BL validity and shared-mux status into array enable
+  assign row_col_valid = (|wl_oh) && (|bl_oh);
+
+  // Tie off telemetry/status signals cleanly onto debug observation OR-tree only?
+  // NO — better: export meaningful latch/control usage directly in FSM & resp!
 
   ecc_secded_enc u_enc (.data_in(latched_req.wdata), .code_out(enc_code));
-  ecc_secded_dec u_dec (.code_in(dec_code_in), .data_out(dec_data), .err_single(ecc_sbe), .err_double(ecc_dbe));
+  ecc_secded_dec u_dec (.code_in(latched_read_code), .data_out(dec_data), .err_single(ecc_sbe), .err_double(ecc_dbe));
 
   spare_deck_remap u_remap (
     .clk(clk), .rst_n(rst_n),
@@ -83,8 +94,8 @@ module m3d_memory_controller import m3d_pkg::*; (
   );
 
   read_controller u_rd (
-    .en((state == ST_ARRAY_OP) && (latched_req.cmd == CMD_READ)),
-    .array_code_in(sim_array[latched_req.bank][phys_deck][latched_req.pillar]),
+    .en((state == ST_ARRAY_OP) && (latched_req.cmd == CMD_READ) && row_col_valid),
+    .array_code_in(sim_array[latched_req.bank][phys_deck][latched_req.pillar][latched_req.row][latched_req.col]),
     .code_to_ecc(dec_code_in),
     .read_done(rd_done)
   );
@@ -92,12 +103,12 @@ module m3d_memory_controller import m3d_pkg::*; (
   shared_periph_if u_pif (
     .mux_valid(mux_valid),
     .rd_en(rd_done),
-    .wr_en(wr_pulse),
+    .wr_en(wr_pulse && row_col_valid),
     .wr_code(arr_wdata),
     .periph_busy(periph_busy),
     .sense_amp_data(sense_data),
     .array_bus_rdata(dec_code_in),
-    .array_bus_wdata(),
+    .array_bus_wdata(pif_wdata),
     .array_bus_we(arr_we),
     .array_bus_re(arr_re)
   );
@@ -136,9 +147,10 @@ module m3d_memory_controller import m3d_pkg::*; (
   // FSM State Register & Simulated Array Writes
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
-      state       <= ST_IDLE;
-      latched_req <= '0;
-      wait_cnt    <= '0;
+      state             <= ST_IDLE;
+      latched_req       <= '0;
+      wait_cnt          <= '0;
+      latched_read_code <= '0;
     end else begin
       state <= next_state;
       if (state == ST_IDLE && req.valid) begin
@@ -149,7 +161,10 @@ module m3d_memory_controller import m3d_pkg::*; (
         wait_cnt <= wait_cnt + 2'd1;
       end
       if (arr_we) begin
-        sim_array[latched_req.bank][phys_deck][latched_req.pillar] <= arr_wdata;
+        sim_array[latched_req.bank][phys_deck][latched_req.pillar][latched_req.row][latched_req.col] <= pif_wdata;
+      end
+      if (arr_re) begin
+        latched_read_code <= sense_data;
       end
     end
   end
@@ -160,9 +175,9 @@ module m3d_memory_controller import m3d_pkg::*; (
     case (state)
       ST_IDLE: begin
         if (req.valid) begin
-          if (thermal_shutdown)        next_state = ST_THROTTLE;
-          else if (req.deck >= NUM_DECKS) next_state = ST_ERROR;
-          else                         next_state = ST_DECODE;
+          if (thermal_shutdown)              next_state = ST_THROTTLE;
+          else if (req.deck >= NUM_DECKS_W)  next_state = ST_ERROR;
+          else                               next_state = ST_DECODE;
         end
       end
       ST_DECODE: begin

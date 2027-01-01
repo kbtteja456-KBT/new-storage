@@ -12,9 +12,13 @@ module spare_deck_remap import m3d_pkg::*; (
   output logic              was_remapped,
   output logic              spare_exhausted
 );
+  localparam int SPARE_CNT_W = $clog2(NUM_SPARE_DECKS + 1);
+  localparam logic [DECK_W-1:0]      NUM_DECKS_W      = DECK_W'(NUM_DECKS);
+  localparam logic [SPARE_CNT_W-1:0] NUM_SPARES_CNT_W = SPARE_CNT_W'(NUM_SPARE_DECKS);
+
   logic [NUM_DECKS-1:0]       bad_flag;
   logic [DECK_W-1:0]          remap_lut [0:NUM_DECKS-1];
-  logic [$clog2(NUM_SPARE_DECKS+1)-1:0] spares_used;
+  logic [SPARE_CNT_W-1:0]     spares_used;
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
@@ -23,20 +27,20 @@ module spare_deck_remap import m3d_pkg::*; (
       for (int i = 0; i < NUM_DECKS; i++) begin
         remap_lut[i] <= DECK_W'(i);
       end
-    end else if (remap_en && (bad_deck < NUM_DECKS) && !bad_flag[bad_deck]) begin
-      if (spares_used < NUM_SPARE_DECKS) begin
-        bad_flag[bad_deck]  <= 1'b1;
-        remap_lut[bad_deck] <= DECK_W'(NUM_DECKS + spares_used);
-        spares_used         <= spares_used + 1'b1;
+    end else if (remap_en && (bad_deck < NUM_DECKS_W) && !bad_flag[bad_deck[LOG_DECK_W-1:0]]) begin
+      if (spares_used < NUM_SPARES_CNT_W) begin
+        bad_flag[bad_deck[LOG_DECK_W-1:0]]  <= 1'b1;
+        remap_lut[bad_deck[LOG_DECK_W-1:0]] <= NUM_DECKS_W + DECK_W'(spares_used);
+        spares_used                         <= spares_used + SPARE_CNT_W'(1);
       end
     end
   end
 
   always_comb begin
-    spare_exhausted = (spares_used >= NUM_SPARE_DECKS);
-    if (req_deck < NUM_DECKS) begin
-      phys_deck    = remap_lut[req_deck];
-      was_remapped = bad_flag[req_deck];
+    spare_exhausted = (spares_used >= NUM_SPARES_CNT_W);
+    if (req_deck < NUM_DECKS_W) begin
+      phys_deck    = remap_lut[req_deck[LOG_DECK_W-1:0]];
+      was_remapped = bad_flag[req_deck[LOG_DECK_W-1:0]];
     end else begin
       phys_deck    = req_deck;
       was_remapped = 1'b0;

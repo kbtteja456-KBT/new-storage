@@ -1,0 +1,7 @@
+=== 2. SLANG IEEE 1800-2023 CHECK (PHASE 4.6) ===
+Top level design units:
+    tb_m3d_full_regression
+
+
+Build succeeded: 0 errors, 0 warnings
+SLANG_EXIT=0

@@ -1,0 +1,33 @@
+{
+  "source": "hardware/rtl/m3d_pkg.sv",
+  "dimensions": {
+    "banks": 4,
+    "logical_decks": 64,
+    "spare_decks": 4,
+    "physical_decks": 68,
+    "pillars": 16,
+    "rows": 16,
+    "cols": 16,
+    "data_width": 64,
+    "ecc_width": 8,
+    "code_width": 72
+  },
+  "address_widths": {
+    "bank_w": 2,
+    "log_deck_w": 6,
+    "phys_deck_w": 7,
+    "pillar_w": 4,
+    "row_w": 4,
+    "col_w": 4
+  },
+  "total_phys_words": 1114112,
+  "logical_words": 1048576,
+  "spare_words": 65536,
+  "total_phys_bits": 80216064,
+  "total_phys_MiB": 9.5625,
+  "logical_payload_bits": 67108864,
+  "logical_payload_MiB": 8.0,
+  "ecc_overhead_pct_of_codeword": 11.11,
+  "spare_overhead_pct_of_phys_decks": 5.88,
+  "net_payload_efficiency_pct": 83.66
+}

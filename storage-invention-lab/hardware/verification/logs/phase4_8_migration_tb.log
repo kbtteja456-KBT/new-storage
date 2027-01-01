@@ -1,0 +1,13 @@
+PASS: 1a_committed_map_updated
+PASS: 1b_all_16_words_preserved_after_sbe_scrub
+PASS: 1c_journal_committed
+PASS: 2_duplicate_remap_rejected
+PASS: 3_spare_exhaustion_rejected
+PASS: 4_dbe_aborts_keeps_source_map
+PASS: 5_wr_err_aborts_keeps_source_map
+PASS: 6_verify_mismatch_aborts_keeps_source_map
+PASS: 7_power_loss_mid_copy_rollback
+PASS: 8a_pre_loss_committed
+PASS: 8b_power_loss_post_commit_restores_dest
+DECK_MIGRATION_SUMMARY: pass=11 fail=0
+hardware/verification/tb_deck_migration.sv:164: $finish called at 1565000 (1ps)

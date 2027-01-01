@@ -1,58 +1,85 @@
-"""Independent capacity & addressing audit for m3d_memory_controller.sv backing array."""
+"""Dynamic capacity & addressing audit parsed directly from hardware/rtl/m3d_pkg.sv.
+
+No hardcoded array dimensions — changing m3d_pkg.sv automatically updates the audit.
+"""
 
 import json
+import math
 from pathlib import Path
+import re
+from typing import Dict
 
 ROOT = Path(__file__).resolve().parents[2]
-
-NUM_BANKS = 4
-NUM_LOGICAL_DECKS = 64
-NUM_SPARE_DECKS = 4
-NUM_PHYS_DECKS = NUM_LOGICAL_DECKS + NUM_SPARE_DECKS  # 68
-NUM_PILLARS = 16
-NUM_ROWS = 16
-NUM_COLS = 16
-DATA_BITS = 64
-ECC_BITS = 8
-CODE_BITS = DATA_BITS + ECC_BITS  # 72
+PKG_SV = ROOT / "hardware" / "rtl" / "m3d_pkg.sv"
 
 
-def audit() -> dict:
-    total_phys_words = NUM_BANKS * NUM_PHYS_DECKS * NUM_PILLARS * NUM_ROWS * NUM_COLS
-    logical_words = NUM_BANKS * NUM_LOGICAL_DECKS * NUM_PILLARS * NUM_ROWS * NUM_COLS
-    spare_words = NUM_BANKS * NUM_SPARE_DECKS * NUM_PILLARS * NUM_ROWS * NUM_COLS
+def parse_m3d_pkg_params(pkg_path: Path = PKG_SV) -> Dict[str, int]:
+    txt = pkg_path.read_text(encoding="utf-8")
+    params: Dict[str, int] = {}
+    for name, val in re.findall(r"parameter\s+int\s+(\w+)\s*=\s*(\d+)\s*;", txt):
+        params[name] = int(val)
+    required = ["NUM_BANKS", "NUM_DECKS", "NUM_SPARE_DECKS", "NUM_PILLARS", "NUM_ROWS", "NUM_COLS", "DATA_WIDTH", "ECC_WIDTH"]
+    missing = [k for k in required if k not in params]
+    if missing:
+        raise ValueError(f"Missing parameters in {pkg_path}: {missing}")
+    return params
 
-    total_phys_bits = total_phys_words * CODE_BITS
-    logical_payload_bits = logical_words * DATA_BITS
-    ecc_bits_on_logical = logical_words * ECC_BITS
-    spare_total_bits = spare_words * CODE_BITS
+
+def audit_from_params(p: Dict[str, int]) -> Dict[str, object]:
+    banks = p["NUM_BANKS"]
+    log_decks = p["NUM_DECKS"]
+    spares = p["NUM_SPARE_DECKS"]
+    phys_decks = log_decks + spares
+    pillars = p["NUM_PILLARS"]
+    rows = p["NUM_ROWS"]
+    cols = p["NUM_COLS"]
+    data_b = p["DATA_WIDTH"]
+    ecc_b = p["ECC_WIDTH"]
+    code_b = data_b + ecc_b
+
+    total_phys_words = banks * phys_decks * pillars * rows * cols
+    logical_words = banks * log_decks * pillars * rows * cols
+    spare_words = banks * spares * pillars * rows * cols
+    total_phys_bits = total_phys_words * code_b
+    logical_payload_bits = logical_words * data_b
 
     return {
+        "source": str(PKG_SV.relative_to(ROOT)),
         "dimensions": {
-            "banks": NUM_BANKS,
-            "logical_decks": NUM_LOGICAL_DECKS,
-            "spare_decks": NUM_SPARE_DECKS,
-            "physical_decks": NUM_PHYS_DECKS,
-            "pillars": NUM_PILLARS,
-            "rows": NUM_ROWS,
-            "cols": NUM_COLS,
+            "banks": banks,
+            "logical_decks": log_decks,
+            "spare_decks": spares,
+            "physical_decks": phys_decks,
+            "pillars": pillars,
+            "rows": rows,
+            "cols": cols,
+            "data_width": data_b,
+            "ecc_width": ecc_b,
+            "code_width": code_b,
         },
-        "total_phys_72b_words": total_phys_words,
-        "logical_72b_words": logical_words,
-        "spare_72b_words": spare_words,
+        "address_widths": {
+            "bank_w": math.ceil(math.log2(banks)),
+            "log_deck_w": math.ceil(math.log2(log_decks)),
+            "phys_deck_w": math.ceil(math.log2(phys_decks)),
+            "pillar_w": math.ceil(math.log2(pillars)),
+            "row_w": math.ceil(math.log2(rows)),
+            "col_w": math.ceil(math.log2(cols)),
+        },
+        "total_phys_words": total_phys_words,
+        "logical_words": logical_words,
+        "spare_words": spare_words,
         "total_phys_bits": total_phys_bits,
         "total_phys_MiB": round(total_phys_bits / (8 * 1024 * 1024), 4),
         "logical_payload_bits": logical_payload_bits,
         "logical_payload_MiB": round(logical_payload_bits / (8 * 1024 * 1024), 4),
-        "ecc_overhead_pct_of_codeword": round(ECC_BITS / CODE_BITS * 100.0, 2),
-        "spare_overhead_pct_of_phys_decks": round(NUM_SPARE_DECKS / NUM_PHYS_DECKS * 100.0, 2),
+        "ecc_overhead_pct_of_codeword": round(ecc_b / code_b * 100.0, 2),
+        "spare_overhead_pct_of_phys_decks": round(spares / phys_decks * 100.0, 2),
         "net_payload_efficiency_pct": round(logical_payload_bits / total_phys_bits * 100.0, 2),
-        "address_bits_total_logical": 2 + 6 + 4 + 4 + 4,  # 20 bits (1,048,576 words)
     }
 
 
 if __name__ == "__main__":
-    res = audit()
-    out = ROOT / "hardware" / "verification" / "phase4_7_capacity_audit.json"
+    res = audit_from_params(parse_m3d_pkg_params())
+    out = ROOT / "hardware" / "verification" / "phase4_8_capacity_audit.json"
     out.write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(json.dumps(res, indent=2))

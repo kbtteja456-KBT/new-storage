@@ -1,0 +1,26 @@
+hardware/testbench/tb_m3d_full_regression.sv:180: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+hardware/testbench/tb_m3d_full_regression.sv:186: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+PASS: 1_basic_rw_exact
+PASS: 2a_row_3_preserved
+PASS: 2b_row_5_exact
+PASS: 3a_col_4_preserved
+PASS: 3b_col_9_exact
+PASS: 4a_bank_0_intact
+PASS: 4b_bank_2_exact
+PASS: 5a_deck_1_intact
+PASS: 5b_deck_7_exact
+PASS: 6a_repeated_remap_no_dup_spare
+PASS: 6b_rw_after_remap
+PASS: 6c_spare_exhausted_asserted
+PASS: 7_invalid_deck_rejected
+PASS: 8a_throttle_76C
+PASS: 8b_shutdown_blocks_write
+PASS: 8c_cooling_resumes
+PASS: 9_secded_sbe_corrected_in_ctrl
+PASS: 10_secded_dbe_detected_in_ctrl
+PASS: 11a_diag_cleared_on_reset
+PASS: 11b_nv_data_survives_reset
+PASS: 12a_bank_arb_conflict
+PASS: 12b_bank_arb_single
+FULL_REGRESSION_SUMMARY: pass=22 fail=0
+hardware/testbench/tb_m3d_full_regression.sv:204: $finish called at 2507000 (1ps)

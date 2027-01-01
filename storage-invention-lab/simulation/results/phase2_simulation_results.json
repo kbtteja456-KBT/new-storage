@@ -1,0 +1,1169 @@
+{
+  "metadata": {
+    "seed": 20270101,
+    "n_cells": 50000
+  },
+  "scenarios": {
+    "best": {
+      "QLC_NAND": {
+        "short_id": "QLC_NAND",
+        "name": "3D QLC NAND (Baseline)",
+        "scenario": "best",
+        "eval_cycles": 1000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.000265,
+          "rber_read_only": 0.000265,
+          "p_ec_write_err": 0.0,
+          "ser_read": 0.00106,
+          "effective_mw_v": 6.391549644715359,
+          "level_spacing_mv": 426.1033096476906,
+          "sigma_total_mv": 63.259185298687875,
+          "snr_margin_sigma": 3.367916513908446,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.0003,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.0003
+        },
+        "retention_10yr_55c": {
+          "rber": 0.00046,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.00046
+        },
+        "endurance_limit_cycles_1yr55c": 4641.588833612777,
+        "density": {
+          "raw_bits_per_cell": 4.0,
+          "ecc_code_rate": 0.8769,
+          "ecc_parity_overhead_pct": 12.31,
+          "ecc_correctable": true,
+          "op_fraction_pct": 14.0,
+          "net_bits_per_cell": 3.0165,
+          "raw_areal_gb_mm2": 58.947,
+          "net_areal_gb_mm2": 44.454,
+          "net_vol_gb_mm3": 400.085,
+          "raw_package_GB": 7758.9,
+          "net_package_GB": 5851.2,
+          "vs_64GB_multiplier": 91.43
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.8,
+          "write_pj_per_raw_bit": 12.0,
+          "read_pj_per_net_bit": 1.0608,
+          "write_pj_per_net_bit": 15.9125
+        },
+        "latency": {
+          "read_ns": 35000.0,
+          "write_ns": 1000000.0,
+          "est_seq_read_MBps_single_plane": 468.1
+        }
+      },
+      "PLC_NAND": {
+        "short_id": "PLC_NAND",
+        "name": "3D PLC NAND (R&D Baseline)",
+        "scenario": "best",
+        "eval_cycles": 300.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.010344,
+          "rber_read_only": 0.010344,
+          "p_ec_write_err": 0.0,
+          "ser_read": 0.05172,
+          "effective_mw_v": 6.711549488339938,
+          "level_spacing_mv": 216.50159639806253,
+          "sigma_total_mv": 53.88069898884115,
+          "snr_margin_sigma": 2.009083034009086,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.01112,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.01112
+        },
+        "retention_10yr_55c": {
+          "rber": 0.011208000000000001,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.011208000000000001
+        },
+        "endurance_limit_cycles_1yr55c": 464.15888336127773,
+        "density": {
+          "raw_bits_per_cell": 5.0,
+          "ecc_code_rate": 0.8069,
+          "ecc_parity_overhead_pct": 19.31,
+          "ecc_correctable": true,
+          "op_fraction_pct": 18.0,
+          "net_bits_per_cell": 3.3083,
+          "raw_areal_gb_mm2": 73.684,
+          "net_areal_gb_mm2": 48.754,
+          "net_vol_gb_mm3": 438.785,
+          "raw_package_GB": 9698.7,
+          "net_package_GB": 6417.2,
+          "vs_64GB_multiplier": 100.27
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 1.3,
+          "write_pj_per_raw_bit": 20.0,
+          "read_pj_per_net_bit": 1.9648,
+          "write_pj_per_net_bit": 30.227
+        },
+        "latency": {
+          "read_ns": 50000.0,
+          "write_ns": 2500000.0,
+          "est_seq_read_MBps_single_plane": 327.7
+        }
+      },
+      "MLC_FEFET": {
+        "short_id": "MLC_FEFET",
+        "name": "Staircase MLC 3D FeFET (Baseline)",
+        "scenario": "best",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.001973333333333333,
+          "rber_read_only": 0.001973333333333333,
+          "p_ec_write_err": 0.0,
+          "ser_read": 0.00592,
+          "effective_mw_v": 3.9029941397433343,
+          "level_spacing_mv": 557.5705913919049,
+          "sigma_total_mv": 100.20758230164816,
+          "snr_margin_sigma": 2.7820778557129917,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.0021066666666666664,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.0021066666666666664
+        },
+        "retention_10yr_55c": {
+          "rber": 0.0021866666666666666,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.0021866666666666666
+        },
+        "endurance_limit_cycles_1yr55c": 100000.0,
+        "density": {
+          "raw_bits_per_cell": 3.0,
+          "ecc_code_rate": 0.8619,
+          "ecc_parity_overhead_pct": 13.81,
+          "ecc_correctable": true,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 2.4305,
+          "raw_areal_gb_mm2": 49.412,
+          "net_areal_gb_mm2": 40.032,
+          "net_vol_gb_mm3": 360.292,
+          "raw_package_GB": 6503.8,
+          "net_package_GB": 5269.3,
+          "vs_64GB_multiplier": 82.33
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.1,
+          "write_pj_per_raw_bit": 0.5,
+          "read_pj_per_net_bit": 0.1234,
+          "write_pj_per_net_bit": 0.6172
+        },
+        "latency": {
+          "read_ns": 500.0,
+          "write_ns": 200.0,
+          "est_seq_read_MBps_single_plane": 32768.0
+        }
+      },
+      "H1_QBD_3BIT": {
+        "short_id": "H1_QBD_3BIT",
+        "name": "H1: QBD-FeNAND (3-Domain, 3-bit)",
+        "scenario": "best",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.0002037680781462603,
+          "rber_read_only": 0.0,
+          "p_ec_write_err": 0.0002037680781462603,
+          "ser_read": 0.0,
+          "effective_mw_v": 4.293293553717668,
+          "level_spacing_mv": 613.3276505310955,
+          "sigma_total_mv": 57.1952505442531,
+          "snr_margin_sigma": 5.3617008815841425,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.0002037680781462603,
+          "p_ec_write_err": 0.0002037680781462603,
+          "rber_read_only": 0.0
+        },
+        "retention_10yr_55c": {
+          "rber": 0.0002037680781462603,
+          "p_ec_write_err": 0.0002037680781462603,
+          "rber_read_only": 0.0
+        },
+        "endurance_limit_cycles_1yr55c": 10000000.0,
+        "density": {
+          "raw_bits_per_cell": 3.0,
+          "ecc_code_rate": 0.8775,
+          "ecc_parity_overhead_pct": 12.25,
+          "ecc_correctable": true,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 2.4747,
+          "raw_areal_gb_mm2": 44.211,
+          "net_areal_gb_mm2": 36.469,
+          "net_vol_gb_mm3": 328.219,
+          "raw_package_GB": 5819.2,
+          "net_package_GB": 4800.2,
+          "vs_64GB_multiplier": 75.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.08,
+          "write_pj_per_raw_bit": 0.22,
+          "read_pj_per_net_bit": 0.097,
+          "write_pj_per_net_bit": 0.2667
+        },
+        "latency": {
+          "read_ns": 250.0,
+          "write_ns": 80.0,
+          "est_seq_read_MBps_single_plane": 65536.0
+        }
+      },
+      "H1_QBD_4BIT": {
+        "short_id": "H1_QBD_4BIT",
+        "name": "H1: QBD-FeNAND (4-Domain, 4-bit)",
+        "scenario": "best",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.01268293577565038,
+          "rber_read_only": 0.006325,
+          "p_ec_write_err": 0.0063984056916500665,
+          "ser_read": 0.0253,
+          "effective_mw_v": 4.683592967692001,
+          "level_spacing_mv": 312.2395311794667,
+          "sigma_total_mv": 59.78977073730826,
+          "snr_margin_sigma": 2.6111450782385437,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.013482785059068603,
+          "p_ec_write_err": 0.0063984056916500665,
+          "rber_read_only": 0.00713
+        },
+        "retention_10yr_55c": {
+          "rber": 0.012677967767678837,
+          "p_ec_write_err": 0.0063984056916500665,
+          "rber_read_only": 0.00632
+        },
+        "endurance_limit_cycles_1yr55c": 21544.346900318822,
+        "density": {
+          "raw_bits_per_cell": 4.0,
+          "ecc_code_rate": 0.7937,
+          "ecc_parity_overhead_pct": 20.63,
+          "ecc_correctable": true,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 2.9842,
+          "raw_areal_gb_mm2": 54.902,
+          "net_areal_gb_mm2": 40.96,
+          "net_vol_gb_mm3": 368.639,
+          "raw_package_GB": 7226.5,
+          "net_package_GB": 5391.3,
+          "vs_64GB_multiplier": 84.24
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.06,
+          "write_pj_per_raw_bit": 0.18,
+          "read_pj_per_net_bit": 0.0804,
+          "write_pj_per_net_bit": 0.2413
+        },
+        "latency": {
+          "read_ns": 280.0,
+          "write_ns": 95.0,
+          "est_seq_read_MBps_single_plane": 58514.3
+        }
+      },
+      "H1_PLUS_H3": {
+        "short_id": "H1_PLUS_H3",
+        "name": "H1+H3: QBD-FeNAND (4-bit) + Drift-Invariant Coding",
+        "scenario": "best",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.015738260678148555,
+          "rber_read_only": 0.0094,
+          "p_ec_write_err": 0.0063984056916500665,
+          "ser_read": 0.0376,
+          "effective_mw_v": 4.683592967692001,
+          "level_spacing_mv": 312.2395311794667,
+          "sigma_total_mv": 59.78977073730826,
+          "snr_margin_sigma": 2.6111450782385437,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.01641390976227823,
+          "p_ec_write_err": 0.0063984056916500665,
+          "rber_read_only": 0.01008
+        },
+        "retention_10yr_55c": {
+          "rber": 0.015728324662205476,
+          "p_ec_write_err": 0.0063984056916500665,
+          "rber_read_only": 0.00939
+        },
+        "endurance_limit_cycles_1yr55c": 4641.588833612777,
+        "density": {
+          "raw_bits_per_cell": 3.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 41.176,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 5419.9,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.07,
+          "write_pj_per_raw_bit": 0.2,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 220.0,
+          "write_ns": 105.0,
+          "est_seq_read_MBps_single_plane": 74472.7
+        }
+      },
+      "H4_SR_VRX": {
+        "short_id": "H4_SR_VRX",
+        "name": "H4: SR-VRx (Selectorless 3D Vertical ReRAM)",
+        "scenario": "best",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 1e-05,
+          "rber_read_only": 1e-05,
+          "p_ec_write_err": 0.0,
+          "ser_read": 2e-05,
+          "effective_mw_v": 3.3124769097009477,
+          "level_spacing_mv": 1104.158969900316,
+          "sigma_total_mv": 123.1842072487434,
+          "snr_margin_sigma": 4.4817391553720425,
+          "sneak_factor": 0.9984723314824081
+        },
+        "retention_1yr_85c": {
+          "rber": 2e-05,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 2e-05
+        },
+        "retention_10yr_55c": {
+          "rber": 0.0,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.0
+        },
+        "endurance_limit_cycles_1yr55c": 1000000.0,
+        "density": {
+          "raw_bits_per_cell": 2.0,
+          "ecc_code_rate": 0.8798,
+          "ecc_parity_overhead_pct": 12.02,
+          "ecc_correctable": true,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 1.6541,
+          "raw_areal_gb_mm2": 48.276,
+          "net_areal_gb_mm2": 39.927,
+          "net_vol_gb_mm3": 359.339,
+          "raw_package_GB": 6354.3,
+          "net_package_GB": 5255.3,
+          "vs_64GB_multiplier": 82.11
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.15,
+          "write_pj_per_raw_bit": 0.8,
+          "read_pj_per_net_bit": 0.1814,
+          "write_pj_per_net_bit": 0.9673
+        },
+        "latency": {
+          "read_ns": 45.0,
+          "write_ns": 60.0,
+          "est_seq_read_MBps_single_plane": 364088.9
+        }
+      }
+    },
+    "typical": {
+      "QLC_NAND": {
+        "short_id": "QLC_NAND",
+        "name": "3D QLC NAND (Baseline)",
+        "scenario": "typical",
+        "eval_cycles": 1000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.00734,
+          "rber_read_only": 0.00734,
+          "p_ec_write_err": 0.0,
+          "ser_read": 0.02936,
+          "effective_mw_v": 5.899891979737254,
+          "level_spacing_mv": 393.3261319824836,
+          "sigma_total_mv": 88.41594451310249,
+          "snr_margin_sigma": 2.224294125615522,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.00792,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.00792
+        },
+        "retention_10yr_55c": {
+          "rber": 0.00852,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.00852
+        },
+        "endurance_limit_cycles_1yr55c": 1000.0,
+        "density": {
+          "raw_bits_per_cell": 4.0,
+          "ecc_code_rate": 0.8249,
+          "ecc_parity_overhead_pct": 17.51,
+          "ecc_correctable": true,
+          "op_fraction_pct": 14.0,
+          "net_bits_per_cell": 2.8377,
+          "raw_areal_gb_mm2": 38.667,
+          "net_areal_gb_mm2": 27.431,
+          "net_vol_gb_mm3": 149.226,
+          "raw_package_GB": 3076.3,
+          "net_package_GB": 2182.4,
+          "vs_64GB_multiplier": 34.1
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 1.2,
+          "write_pj_per_raw_bit": 18.0,
+          "read_pj_per_net_bit": 1.6915,
+          "write_pj_per_net_bit": 25.3727
+        },
+        "latency": {
+          "read_ns": 55000.0,
+          "write_ns": 1800000.0,
+          "est_seq_read_MBps_single_plane": 297.9
+        }
+      },
+      "PLC_NAND": {
+        "short_id": "PLC_NAND",
+        "name": "3D PLC NAND (R&D Baseline)",
+        "scenario": "typical",
+        "eval_cycles": 300.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.042904,
+          "rber_read_only": 0.042904,
+          "p_ec_write_err": 0.0,
+          "ser_read": 0.21452,
+          "effective_mw_v": 6.11935394525112,
+          "level_spacing_mv": 197.39851436293938,
+          "sigma_total_mv": 77.61224898624205,
+          "snr_margin_sigma": 1.2716969095814454,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.044128,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.044128
+        },
+        "retention_10yr_55c": {
+          "rber": 0.045608,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.045608
+        },
+        "endurance_limit_cycles_1yr55c": 0.0,
+        "density": {
+          "raw_bits_per_cell": 5.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 18.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 48.333,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 3845.4,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 2.0,
+          "write_pj_per_raw_bit": 28.0,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 80000.0,
+          "write_ns": 4000000.0,
+          "est_seq_read_MBps_single_plane": 204.8
+        }
+      },
+      "MLC_FEFET": {
+        "short_id": "MLC_FEFET",
+        "name": "Staircase MLC 3D FeFET (Baseline)",
+        "scenario": "typical",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.0557,
+          "rber_read_only": 0.0557,
+          "p_ec_write_err": 0.0,
+          "ser_read": 0.1671,
+          "effective_mw_v": 3.1223953117946674,
+          "level_spacing_mv": 446.0564731135239,
+          "sigma_total_mv": 165.8685449096144,
+          "snr_margin_sigma": 1.344608386588881,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.05597333333333333,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.05597333333333333
+        },
+        "retention_10yr_55c": {
+          "rber": 0.05775999999999999,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.05775999999999999
+        },
+        "endurance_limit_cycles_1yr55c": 215.44346900318845,
+        "density": {
+          "raw_bits_per_cell": 3.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 30.526,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 2428.7,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.18,
+          "write_pj_per_raw_bit": 0.95,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 1200.0,
+          "write_ns": 500.0,
+          "est_seq_read_MBps_single_plane": 13653.3
+        }
+      },
+      "H1_QBD_3BIT": {
+        "short_id": "H1_QBD_3BIT",
+        "name": "H1: QBD-FeNAND (3-Domain, 3-bit)",
+        "scenario": "typical",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.1570722112010265,
+          "rber_read_only": 0.0098,
+          "p_ec_write_err": 0.14872976287722328,
+          "ser_read": 0.0294,
+          "effective_mw_v": 3.512694725769001,
+          "level_spacing_mv": 501.8135322527144,
+          "sigma_total_mv": 100.18547248519546,
+          "snr_margin_sigma": 2.504422646341604,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.15746947064501712,
+          "p_ec_write_err": 0.14872976287722328,
+          "rber_read_only": 0.010266666666666667
+        },
+        "retention_10yr_55c": {
+          "rber": 0.15734461767690577,
+          "p_ec_write_err": 0.14872976287722328,
+          "rber_read_only": 0.01012
+        },
+        "endurance_limit_cycles_1yr55c": 0.0,
+        "density": {
+          "raw_bits_per_cell": 3.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 25.217,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 2006.3,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.14,
+          "write_pj_per_raw_bit": 0.45,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 600.0,
+          "write_ns": 180.0,
+          "est_seq_read_MBps_single_plane": 27306.7
+        }
+      },
+      "H1_QBD_4BIT": {
+        "short_id": "H1_QBD_4BIT",
+        "name": "H1: QBD-FeNAND (4-Domain, 4-bit)",
+        "scenario": "typical",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.446473206740959,
+          "rber_read_only": 0.07057,
+          "p_ec_write_err": 0.40444488206853557,
+          "ser_read": 0.28228,
+          "effective_mw_v": 3.9029941397433343,
+          "level_spacing_mv": 260.1996093162223,
+          "sigma_total_mv": 105.23938852483825,
+          "snr_margin_sigma": 1.236227295518782,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.44689605087469036,
+          "p_ec_write_err": 0.40444488206853557,
+          "rber_read_only": 0.07128
+        },
+        "retention_10yr_55c": {
+          "rber": 0.4477238724886151,
+          "p_ec_write_err": 0.40444488206853557,
+          "rber_read_only": 0.07267
+        },
+        "endurance_limit_cycles_1yr55c": 0.0,
+        "density": {
+          "raw_bits_per_cell": 4.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 30.208,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 2403.4,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.11,
+          "write_pj_per_raw_bit": 0.38,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 650.0,
+          "write_ns": 220.0,
+          "est_seq_read_MBps_single_plane": 25206.2
+        }
+      },
+      "H1_PLUS_H3": {
+        "short_id": "H1_PLUS_H3",
+        "name": "H1+H3: QBD-FeNAND (4-bit) + Drift-Invariant Coding",
+        "scenario": "typical",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.45116618107025896,
+          "rber_read_only": 0.07845,
+          "p_ec_write_err": 0.40444488206853557,
+          "ser_read": 0.3138,
+          "effective_mw_v": 3.9029941397433343,
+          "level_spacing_mv": 260.1996093162223,
+          "sigma_total_mv": 105.23938852483825,
+          "snr_margin_sigma": 1.236227295518782,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.45149373638512125,
+          "p_ec_write_err": 0.40444488206853557,
+          "rber_read_only": 0.079
+        },
+        "retention_10yr_55c": {
+          "rber": 0.45234538020376325,
+          "p_ec_write_err": 0.40444488206853557,
+          "rber_read_only": 0.08043
+        },
+        "endurance_limit_cycles_1yr55c": 0.0,
+        "density": {
+          "raw_bits_per_cell": 3.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 22.656,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 1802.5,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.13,
+          "write_pj_per_raw_bit": 0.42,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 520.0,
+          "write_ns": 240.0,
+          "est_seq_read_MBps_single_plane": 31507.7
+        }
+      },
+      "H4_SR_VRX": {
+        "short_id": "H4_SR_VRX",
+        "name": "H4: SR-VRx (Selectorless 3D Vertical ReRAM)",
+        "scenario": "typical",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.01978,
+          "rber_read_only": 0.01978,
+          "p_ec_write_err": 0.0,
+          "ser_read": 0.03956,
+          "effective_mw_v": 2.6508216290139752,
+          "level_spacing_mv": 883.6072096713251,
+          "sigma_total_mv": 221.02441969907528,
+          "snr_margin_sigma": 1.998890463945921,
+          "sneak_factor": 0.9702520439084151
+        },
+        "retention_1yr_85c": {
+          "rber": 0.01922,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.01922
+        },
+        "retention_10yr_55c": {
+          "rber": 0.02036,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.02036
+        },
+        "endurance_limit_cycles_1yr55c": 4641.588833612777,
+        "density": {
+          "raw_bits_per_cell": 2.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 26.852,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 2136.3,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.35,
+          "write_pj_per_raw_bit": 1.8,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 120.0,
+          "write_ns": 150.0,
+          "est_seq_read_MBps_single_plane": 136533.3
+        }
+      }
+    },
+    "worst": {
+      "QLC_NAND": {
+        "short_id": "QLC_NAND",
+        "name": "3D QLC NAND (Baseline)",
+        "scenario": "worst",
+        "eval_cycles": 1000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.120605,
+          "rber_read_only": 0.120605,
+          "p_ec_write_err": 0.0,
+          "ser_read": 0.48242,
+          "effective_mw_v": 4.96823431475915,
+          "level_spacing_mv": 331.2156209839434,
+          "sigma_total_mv": 247.3550668142262,
+          "snr_margin_sigma": 0.6695145267282919,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.12045,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.12045
+        },
+        "retention_10yr_55c": {
+          "rber": 0.12184,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.12184
+        },
+        "endurance_limit_cycles_1yr55c": 0.0,
+        "density": {
+          "raw_bits_per_cell": 4.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 14.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 26.667,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 1872.0,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 1.8,
+          "write_pj_per_raw_bit": 26.0,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 85000.0,
+          "write_ns": 3000000.0,
+          "est_seq_read_MBps_single_plane": 192.8
+        }
+      },
+      "PLC_NAND": {
+        "short_id": "PLC_NAND",
+        "name": "3D PLC NAND (R&D Baseline)",
+        "scenario": "worst",
+        "eval_cycles": 300.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.134604,
+          "rber_read_only": 0.134604,
+          "p_ec_write_err": 0.0,
+          "ser_read": 0.67302,
+          "effective_mw_v": 5.079158402162302,
+          "level_spacing_mv": 163.84381942459038,
+          "sigma_total_mv": 200.8820966244832,
+          "snr_margin_sigma": 0.4078109054458698,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.13392800000000002,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.13392800000000002
+        },
+        "retention_10yr_55c": {
+          "rber": 0.133984,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.133984
+        },
+        "endurance_limit_cycles_1yr55c": 0.0,
+        "density": {
+          "raw_bits_per_cell": 5.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 18.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 33.333,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 2340.0,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 3.0,
+          "write_pj_per_raw_bit": 42.0,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 140000.0,
+          "write_ns": 7000000.0,
+          "est_seq_read_MBps_single_plane": 117.0
+        }
+      },
+      "MLC_FEFET": {
+        "short_id": "MLC_FEFET",
+        "name": "Staircase MLC 3D FeFET (Baseline)",
+        "scenario": "worst",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.16182,
+          "rber_read_only": 0.16182,
+          "p_ec_write_err": 0.0,
+          "ser_read": 0.48546,
+          "effective_mw_v": 2.3417964838460006,
+          "level_spacing_mv": 334.54235483514293,
+          "sigma_total_mv": 268.6513336143882,
+          "snr_margin_sigma": 0.62263296878945,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.16189333333333333,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.16189333333333333
+        },
+        "retention_10yr_55c": {
+          "rber": 0.16389333333333334,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.16389333333333334
+        },
+        "endurance_limit_cycles_1yr55c": 0.0,
+        "density": {
+          "raw_bits_per_cell": 3.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 19.091,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 1340.2,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.35,
+          "write_pj_per_raw_bit": 1.8,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 3000.0,
+          "write_ns": 1200.0,
+          "est_seq_read_MBps_single_plane": 5461.3
+        }
+      },
+      "H1_QBD_3BIT": {
+        "short_id": "H1_QBD_3BIT",
+        "name": "H1: QBD-FeNAND (3-Domain, 3-bit)",
+        "scenario": "worst",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.5,
+          "rber_read_only": 0.11085999999999999,
+          "p_ec_write_err": 0.5,
+          "ser_read": 0.33258,
+          "effective_mw_v": 2.5369461908331674,
+          "level_spacing_mv": 362.42088440473816,
+          "sigma_total_mv": 182.360726301549,
+          "snr_margin_sigma": 0.9936922597178199,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.5,
+          "p_ec_write_err": 0.5,
+          "rber_read_only": 0.11357333333333333
+        },
+        "retention_10yr_55c": {
+          "rber": 0.5,
+          "p_ec_write_err": 0.5,
+          "rber_read_only": 0.11181333333333333
+        },
+        "endurance_limit_cycles_1yr55c": 0.0,
+        "density": {
+          "raw_bits_per_cell": 3.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 15.0,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 1053.0,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.25,
+          "write_pj_per_raw_bit": 0.95,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 1500.0,
+          "write_ns": 450.0,
+          "est_seq_read_MBps_single_plane": 10922.7
+        }
+      },
+      "H1_QBD_4BIT": {
+        "short_id": "H1_QBD_4BIT",
+        "name": "H1: QBD-FeNAND (4-Domain, 4-bit)",
+        "scenario": "worst",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.5,
+          "rber_read_only": 0.1587,
+          "p_ec_write_err": 0.5,
+          "ser_read": 0.6348,
+          "effective_mw_v": 2.732095897820334,
+          "level_spacing_mv": 182.1397265213556,
+          "sigma_total_mv": 191.0063729230741,
+          "snr_margin_sigma": 0.4767896582034741,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.5,
+          "p_ec_write_err": 0.5,
+          "rber_read_only": 0.15936
+        },
+        "retention_10yr_55c": {
+          "rber": 0.5,
+          "p_ec_write_err": 0.5,
+          "rber_read_only": 0.1594
+        },
+        "endurance_limit_cycles_1yr55c": 0.0,
+        "density": {
+          "raw_bits_per_cell": 4.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 17.722,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 1244.1,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.22,
+          "write_pj_per_raw_bit": 0.85,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 1600.0,
+          "write_ns": 520.0,
+          "est_seq_read_MBps_single_plane": 10240.0
+        }
+      },
+      "H1_PLUS_H3": {
+        "short_id": "H1_PLUS_H3",
+        "name": "H1+H3: QBD-FeNAND (4-bit) + Drift-Invariant Coding",
+        "scenario": "worst",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.5,
+          "rber_read_only": 0.163305,
+          "p_ec_write_err": 0.5,
+          "ser_read": 0.65322,
+          "effective_mw_v": 2.732095897820334,
+          "level_spacing_mv": 182.1397265213556,
+          "sigma_total_mv": 191.0063729230741,
+          "snr_margin_sigma": 0.4767896582034741,
+          "sneak_factor": 1.0
+        },
+        "retention_1yr_85c": {
+          "rber": 0.5,
+          "p_ec_write_err": 0.5,
+          "rber_read_only": 0.16421
+        },
+        "retention_10yr_55c": {
+          "rber": 0.5,
+          "p_ec_write_err": 0.5,
+          "rber_read_only": 0.16369
+        },
+        "endurance_limit_cycles_1yr55c": 0.0,
+        "density": {
+          "raw_bits_per_cell": 3.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 13.291,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 933.0,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.26,
+          "write_pj_per_raw_bit": 0.9,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 1300.0,
+          "write_ns": 560.0,
+          "est_seq_read_MBps_single_plane": 12603.1
+        }
+      },
+      "H4_SR_VRX": {
+        "short_id": "H4_SR_VRX",
+        "name": "H4: SR-VRx (Selectorless 3D Vertical ReRAM)",
+        "scenario": "worst",
+        "eval_cycles": 10000.0,
+        "seed": 20270101,
+        "n_cells": 50000,
+        "nominal": {
+          "rber": 0.27109,
+          "rber_read_only": 0.27109,
+          "p_ec_write_err": 0.0,
+          "ser_read": 0.54218,
+          "effective_mw_v": 0.9196085881030005,
+          "level_spacing_mv": 306.5361960343335,
+          "sigma_total_mv": 377.1534770831367,
+          "snr_margin_sigma": 0.40638124087447186,
+          "sneak_factor": 0.4487927327571306
+        },
+        "retention_1yr_85c": {
+          "rber": 0.26902,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.26902
+        },
+        "retention_10yr_55c": {
+          "rber": 0.2701,
+          "p_ec_write_err": 0.0,
+          "rber_read_only": 0.2701
+        },
+        "endurance_limit_cycles_1yr55c": 0.0,
+        "density": {
+          "raw_bits_per_cell": 2.0,
+          "ecc_code_rate": 0.0,
+          "ecc_parity_overhead_pct": 100.0,
+          "ecc_correctable": false,
+          "op_fraction_pct": 6.0,
+          "net_bits_per_cell": 0.0,
+          "raw_areal_gb_mm2": 15.556,
+          "net_areal_gb_mm2": 0.0,
+          "net_vol_gb_mm3": 0.0,
+          "raw_package_GB": 1092.0,
+          "net_package_GB": 0.0,
+          "vs_64GB_multiplier": 0.0
+        },
+        "energy": {
+          "read_pj_per_raw_bit": 0.9,
+          "write_pj_per_raw_bit": 4.2,
+          "read_pj_per_net_bit": null,
+          "write_pj_per_net_bit": null
+        },
+        "latency": {
+          "read_ns": 400.0,
+          "write_ns": 450.0,
+          "est_seq_read_MBps_single_plane": 40960.0
+        }
+      }
+    }
+  }
+}

@@ -2,8 +2,8 @@
 
 An independent, scientifically grounded R&D repository investigating whether a genuinely novel physical memory architecture, cell mechanism, or encoding paradigm can substantially increase usable non-volatile storage density within the physical envelope of a smartphone (~9 mm × 13 mm × ≤1.0 mm JEDEC UFS package footprint) without relying on cloud storage, external media, or speculative lossless compression.
 
-> **Project Status:** **Phase 4.5 RTL Corrections Complete (`slang` 0/0, Icarus top-level & 72/72 SECDED PASS, `pytest` 24/24)**
-> All original raw logs are preserved; before/after correction report is in `research/phase4_5/PHASE_4_5_RTL_CORRECTION_REPORT.md`. Yosys top-level synthesis remains honestly documented as blocked on native ANSI `import pkg::*;` (no `slang.so`/`sv2v`). **Phase 5 and physical silicon claims remain paused.**
+> **Project Status:** **Phase 4.6 — Independent Audit & Verification Hardening (`CONDITIONAL GO` on branch `phase4-6-verification-hardening`)**
+> Full 5D addressing fixed, read-latch pipeline bug fixed, `slang` `0/0`, Icarus `22/22` self-checking top-level assertions PASS, **all `72/72` SBE & `2,556/2,556` DBE pairs verified**, Verilator warnings cut `25 → 6` (zero suppressions), and `pytest` **`29/29` passed**. Yosys top-level synthesis remains blocked pending `sv2v`/`yosys-slang`. **No physical silicon validation claimed; Phase 5 paused for review.**
 
 ## Scientific Boundaries
 

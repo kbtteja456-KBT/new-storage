@@ -1,0 +1,8 @@
+=== TOOL VERSIONS ===
+Verilator 5.055 devel rev v5.054-732-gfbe7eba70 (mod)
+Icarus Verilog version 14.0 (devel) (s20260301-1878-g3d9bdcc7e-dirty)
+
+Copyright (c) 2000-2026 Stephen Williams (steve@icarus.com)
+Yosys 0.72+165 (git sha1 890d93049, Release, Clang /usr/bin/clang++ 21.1.8)
+WARNING: Glycin running without sandbox.
+GTKWave Analyzer v4.0.0-prealpha (e40ba79) (w)1999-2022 BSI

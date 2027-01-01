@@ -2,8 +2,8 @@
 
 An independent, scientifically grounded R&D repository investigating whether a genuinely novel physical memory architecture, cell mechanism, or encoding paradigm can substantially increase usable non-volatile storage density within the physical envelope of a smartphone (~9 mm × 13 mm × ≤1.0 mm JEDEC UFS package footprint) without relying on cloud storage, external media, or speculative lossless compression.
 
-> **Project Status:** **Phase 4 — `D_SHARED_PERIPH_M3D` Hardware Architecture Complete (`DIGITAL READY / PHYSICAL VALIDATION GATED`)**
-> All Phase 1, 2, 2.5, and 3 deliverables are preserved untouched. Modular SystemVerilog RTL (14 files) lives in `hardware/rtl/`, testbench in `hardware/testbench/`, RTL-twin verification (8/8 passing) in `hardware/verification/`, reports in `research/phase4/`, and the 8–16 deck experimental test-vehicle spec in `experiments/phase4/`. **Android development remains paused.**
+> **Project Status:** **Phase 4.5 — Native EDA Toolchain Validation Complete (WSL2 OSS CAD Suite `2027-01-01`)**
+> All Phase 1–4 deliverables are preserved untouched. Verilator 5.055, Icarus Verilog 14.0, Yosys 0.72, GTKWave v4.0, and `slang` logs/waveforms live under `hardware/verification/`; the 5 Phase 4.5 reports live in `research/phase4_5/`. **No RTL was silently modified; Phase 5 and physical silicon claims remain paused.**
 
 ## Scientific Boundaries
 

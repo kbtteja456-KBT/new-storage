@@ -1,0 +1,49 @@
+=== SLANG IEEE 1800-2023 CHECK ===
+hardware/rtl/m3d_pkg.sv:5:9: error: design element does not have a time scale defined but others in the design do
+package m3d_pkg;
+        ^~~~~~~
+hardware/rtl/ecc_secded_enc.sv:4:8: error: design element does not have a time scale defined but others in the design do
+module ecc_secded_enc (
+       ^~~~~~~~~~~~~~
+hardware/rtl/ecc_secded_dec.sv:5:8: error: design element does not have a time scale defined but others in the design do
+module ecc_secded_dec (
+       ^~~~~~~~~~~~~~
+hardware/rtl/bank_selector.sv:4:8: error: design element does not have a time scale defined but others in the design do
+module bank_selector import m3d_pkg::*; (
+       ^~~~~~~~~~~~~
+hardware/rtl/pillar_mux.sv:5:8: error: design element does not have a time scale defined but others in the design do
+module pillar_mux import m3d_pkg::*; (
+       ^~~~~~~~~~
+hardware/rtl/row_col_decoder.sv:4:8: error: design element does not have a time scale defined but others in the design do
+module row_col_decoder import m3d_pkg::*; (
+       ^~~~~~~~~~~~~~~
+hardware/rtl/spare_deck_remap.sv:4:8: error: design element does not have a time scale defined but others in the design do
+module spare_deck_remap import m3d_pkg::*; (
+       ^~~~~~~~~~~~~~~~
+hardware/rtl/wear_monitor.sv:4:8: error: design element does not have a time scale defined but others in the design do
+module wear_monitor import m3d_pkg::*; #(
+       ^~~~~~~~~~~~
+hardware/rtl/thermal_throttle.sv:4:8: error: design element does not have a time scale defined but others in the design do
+module thermal_throttle #(
+       ^~~~~~~~~~~~~~~~
+hardware/rtl/read_controller.sv:4:8: error: design element does not have a time scale defined but others in the design do
+module read_controller import m3d_pkg::*; (
+       ^~~~~~~~~~~~~~~
+hardware/rtl/write_controller.sv:4:8: error: design element does not have a time scale defined but others in the design do
+module write_controller import m3d_pkg::*; (
+       ^~~~~~~~~~~~~~~~
+hardware/rtl/shared_periph_if.sv:4:8: error: design element does not have a time scale defined but others in the design do
+module shared_periph_if import m3d_pkg::*; (
+       ^~~~~~~~~~~~~~~~
+hardware/rtl/status_diag_if.sv:4:8: error: design element does not have a time scale defined but others in the design do
+module status_diag_if (
+       ^~~~~~~~~~~~~~
+hardware/rtl/m3d_memory_controller.sv:7:8: error: design element does not have a time scale defined but others in the design do
+module m3d_memory_controller import m3d_pkg::*; (
+       ^~~~~~~~~~~~~~~~~~~~~
+Top level design units:
+    tb_m3d_top
+
+
+Build failed: 14 errors, 0 warnings
+SLANG_EXIT=True

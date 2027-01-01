@@ -1,0 +1,9 @@
+VCD info: dumpfile hardware/verification/waveforms/submodules_native.vcd opened for output.
+ECC_CLEAN: sbe=0 dbe=0 match=1
+ECC_1FLIP: sbe=1 dbe=0 data_eq=0
+ECC_2FLIP: sbe=0 dbe=1
+THERM_76C: thr=1 sd=0
+THERM_88C: thr=1 sd=1
+THERM_65C: thr=0 sd=0
+DIAG: r=1 w=1 sbe=1 dbe=0
+hardware/verification/tb_submodules_native.sv:49: $finish called at 155000 (1ps)

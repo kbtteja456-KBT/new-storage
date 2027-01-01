@@ -1,0 +1,110 @@
+%Warning-PINCONNECTEMPTY: hardware/rtl/m3d_memory_controller.sv:99:6: Instance pin connected by name with empty reference: 'array_bus_wdata'
+   99 |     .array_bus_wdata(),
+      |      ^~~~~~~~~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.055
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: hardware/rtl/wear_monitor.sv:21:44: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'deck_addr' generates 7 bits.
+                                                        : ... note: In instance 'm3d_memory_controller.u_wear'
+   21 |     end else if (write_pulse && (deck_addr < (NUM_DECKS + NUM_SPARE_DECKS))) begin
+      |                                            ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.055
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: hardware/rtl/wear_monitor.sv:27:39: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'deck_addr' generates 7 bits.
+                                                        : ... note: In instance 'm3d_memory_controller.u_wear'
+   27 |     selected_deck_writes = (deck_addr < (NUM_DECKS + NUM_SPARE_DECKS)) ? deck_writes[deck_addr] : 32'd0;
+      |                                       ^
+%Warning-WIDTHTRUNC: hardware/rtl/spare_deck_remap.sv:27:17: Bit extraction of var[63:0] requires 6 bit index, not 7 bits.
+                                                           : ... note: In instance 'm3d_memory_controller.u_remap'
+   27 |         bad_flag[bad_deck]  <= 1'b1;
+      |                 ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.055
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: hardware/rtl/spare_deck_remap.sv:28:18: Bit extraction of array[63:0] requires 6 bit index, not 7 bits.
+                                                           : ... note: In instance 'm3d_memory_controller.u_remap'
+   28 |         remap_lut[bad_deck] <= DECK_W'(NUM_DECKS + spares_used);
+      |                  ^
+%Warning-WIDTHEXPAND: hardware/rtl/spare_deck_remap.sv:26:23: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'spares_used' generates 3 bits.
+                                                            : ... note: In instance 'm3d_memory_controller.u_remap'
+   26 |       if (spares_used < NUM_SPARE_DECKS) begin
+      |                       ^
+%Warning-WIDTHEXPAND: hardware/rtl/spare_deck_remap.sv:25:40: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'bad_deck' generates 7 bits.
+                                                            : ... note: In instance 'm3d_memory_controller.u_remap'
+   25 |     end else if (remap_en && (bad_deck < NUM_DECKS) && !bad_flag[bad_deck]) begin
+      |                                        ^
+%Warning-WIDTHTRUNC: hardware/rtl/spare_deck_remap.sv:25:65: Bit extraction of var[63:0] requires 6 bit index, not 7 bits.
+                                                           : ... note: In instance 'm3d_memory_controller.u_remap'
+   25 |     end else if (remap_en && (bad_deck < NUM_DECKS) && !bad_flag[bad_deck]) begin
+      |                                                                 ^
+%Warning-WIDTHEXPAND: hardware/rtl/spare_deck_remap.sv:35:36: Operator GTE expects 32 bits on the LHS, but LHS's VARREF 'spares_used' generates 3 bits.
+                                                            : ... note: In instance 'm3d_memory_controller.u_remap'
+   35 |     spare_exhausted = (spares_used >= NUM_SPARE_DECKS);
+      |                                    ^~
+%Warning-WIDTHTRUNC: hardware/rtl/spare_deck_remap.sv:37:31: Bit extraction of array[63:0] requires 6 bit index, not 7 bits.
+                                                           : ... note: In instance 'm3d_memory_controller.u_remap'
+   37 |       phys_deck    = remap_lut[req_deck];
+      |                               ^
+%Warning-WIDTHTRUNC: hardware/rtl/spare_deck_remap.sv:38:30: Bit extraction of var[63:0] requires 6 bit index, not 7 bits.
+                                                           : ... note: In instance 'm3d_memory_controller.u_remap'
+   38 |       was_remapped = bad_flag[req_deck];
+      |                              ^
+%Warning-WIDTHEXPAND: hardware/rtl/spare_deck_remap.sv:36:18: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'req_deck' generates 7 bits.
+                                                            : ... note: In instance 'm3d_memory_controller.u_remap'
+   36 |     if (req_deck < NUM_DECKS) begin
+      |                  ^
+%Warning-WIDTHEXPAND: hardware/rtl/pillar_mux.sv:15:33: Operator LT expects 32 bits on the LHS, but LHS's VARREF 'deck_sel' generates 7 bits.
+                                                      : ... note: In instance 'm3d_memory_controller.u_pmux'
+   15 |     mux_valid = en && (deck_sel < (NUM_DECKS + NUM_SPARE_DECKS));
+      |                                 ^
+%Warning-WIDTHEXPAND: hardware/rtl/m3d_memory_controller.sv:163:29: Operator GTE expects 32 bits on the LHS, but LHS's SEL generates 7 bits.
+                                                                  : ... note: In instance 'm3d_memory_controller'
+  163 |           else if (req.deck >= NUM_DECKS) next_state = ST_ERROR;
+      |                             ^~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:22:16: Bits of signal are not used: 'latched_req'[88]
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   22 |   m3d_req_t    latched_req;
+      |                ^~~~~~~~~~~
+                       ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.055
+                       ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:30:38: Signal is not used: 'global_pillar_addr'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   30 |   logic [BANK_W+DECK_W+PILLAR_W-1:0] global_pillar_addr;
+      |                                      ^~~~~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:31:24: Signal is not used: 'wl_oh'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   31 |   logic [NUM_ROWS-1:0] wl_oh;
+      |                        ^~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:32:24: Signal is not used: 'bl_oh'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   32 |   logic [NUM_COLS-1:0] bl_oh;
+      |                        ^~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:33:45: Signal is not used: 'sense_data'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   33 |   logic [71:0]       enc_code, dec_code_in, sense_data, arr_wdata;
+      |                                             ^~~~~~~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:36:32: Signal is not used: 'wr_done'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   36 |   logic              wr_pulse, wr_done, rd_done, periph_busy;
+      |                                ^~~~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:36:50: Signal is not used: 'periph_busy'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   36 |   logic              wr_pulse, wr_done, rd_done, periph_busy;
+      |                                                  ^~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:37:30: Signal is not used: 'arr_re'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   37 |   logic              arr_we, arr_re;
+      |                              ^~~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:39:22: Signal is not used: 'sel_deck_writes'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   39 |   logic [31:0]       sel_deck_writes, diag_thr;
+      |                      ^~~~~~~~~~~~~~~
+%Warning-UNUSEDSIGNAL: hardware/rtl/m3d_memory_controller.sv:39:39: Signal is not used: 'diag_thr'
+                                                                  : ... note: In instance 'm3d_memory_controller'
+   39 |   logic [31:0]       sel_deck_writes, diag_thr;
+      |                                       ^~~~~~~~
+%Warning-UNUSEDPARAM: hardware/rtl/m3d_pkg.sv:14:17: Parameter is not used: 'CODE_WIDTH'
+                                                   : ... note: In instance 'm3d_memory_controller.u_diag'
+   14 |   parameter int CODE_WIDTH      = DATA_WIDTH + ECC_WIDTH;  
+      |                 ^~~~~~~~~~
+                      ... For warning description see https://verilator.org/warn/UNUSEDPARAM?v=5.055
+                      ... Use "/* verilator lint_off UNUSEDPARAM */" and lint_on around source to disable this message.
+%Error: Exiting due to 25 warning(s)

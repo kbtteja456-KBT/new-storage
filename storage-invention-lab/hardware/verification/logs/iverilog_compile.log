@@ -1,0 +1,5 @@
+=== ICARUS VERILOG COMPILE CHECK ===
+hardware/rtl/m3d_memory_controller.sv:179: error: This assignment requires an explicit cast.
+hardware/rtl/m3d_memory_controller.sv:182: error: This assignment requires an explicit cast.
+2 error(s) during elaboration.
+IVERILOG_EXIT=2
